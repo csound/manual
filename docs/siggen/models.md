@@ -32,6 +32,8 @@ Other models and emulations
 * [lorenz](../opcodes/lorenz.md)
 * [planet](../opcodes/planet.md)
 * [prepiano](../opcodes/prepiano.md)
+* [strlfosc](../opcodes/strlfosc.md)
+* [strlosc](../opcodes/strlosc.md)
 * [mandel](../opcodes/mandel.md)
 * [vcella](../opcodes/vcella.md)
 
