@@ -47,7 +47,7 @@ coefficient = 0.5 * (w1coefficient + w2coefficient)
 
 The `+` overload is available only when both operands are SWT streams.
 
-`swtmix` processes all frame positions available in both inputs and writes the mixed frames to the output. It does not consume input frames, so the inputs can be reused by other opcodes. If either input is reinitialised or its frame count moves backwards, the mixer clears its output history and restarts from frame zero.
+`swtmix` processes all frame positions available in both inputs and writes the mixed frames to the output. It does not consume input frames, so the inputs can be reused by other opcodes. If either input is reinitialised (its generation or start time changes), the mixer clears its output history and restarts from frame zero. If `swtmix` is skipped long enough that an input advances beyond the retained history, the unrecoverable frames are dropped and the mixer realigns to the oldest frames still available, restarting the output.
 
 Incompatible input layouts and in-place use, where the output variable is the same as an input variable, are reported as errors.
 

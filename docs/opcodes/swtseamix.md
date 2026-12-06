@@ -51,7 +51,7 @@ coefficient = weight1 * w1coefficient + weight2 * w2coefficient
 
 The winning input and its target gains are retained for the next frame. Silent and near-silent subbands use a small nonzero strength floor so the comparison stays finite.
 
-`swtseamix` processes all frame positions available in both inputs and does not consume input frames. If either input is reinitialised or its frame count moves backwards, winner history, crossfade state, and output history are reset.
+`swtseamix` processes all frame positions available in both inputs and does not consume input frames. If either input is reinitialised (its generation or start time changes), winner history, crossfade state, and output history are reset. If `swtseamix` is skipped long enough that an input advances beyond the retained history, the unrecoverable frames are dropped, the output realigns to the oldest frames still available and restarts, and the winner and crossfade state are retained.
 
 Incompatible input layouts and in-place use, where the output variable is the same as an input variable, are reported as errors.
 
