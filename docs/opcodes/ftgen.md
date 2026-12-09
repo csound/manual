@@ -32,7 +32,7 @@ _igen_ -- function table _GEN_ routine. Corresponds to p4 of the score _f statem
 
 _iarga, iargb, ..._ -- function table arguments. Correspond to p5 through p_n_ of the score _f statement_.
 
-_iarray_ -- ane dimensionl array holding the function table arguments. Correspond to p5 through pn of the score _f statement_.
+_iarray_ -- a one dimensional array holding the function table arguments. Correspond to p5 through pn of the score _f statement_.
 
 ### Performance
 
