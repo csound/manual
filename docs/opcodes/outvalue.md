@@ -28,6 +28,8 @@ _ivalue, kvalue_ -- The value that is sent to the channel.
 
 _string_ -- The string or string variable that is sent to the channel.
 
+**NB**: `outvalue Schannel, Svalue` works only at init time. Use [outvaluek](outvaluek.md) to send strings at performance
+
 ## Examples
 
 Here is an example of the outvalue opcode. It uses the file [outvalue.csd](../examples/outvalue.csd).
@@ -39,9 +41,12 @@ Here is an example of the outvalue opcode. It uses the file [outvalue.csd](../ex
 ## See also
 
 [Signal Output](../sigio/output.md)
+[outvaluek](outvaluek.md)
 
 ## Credits
 
 Author: Matt Ingalls<br>
 
 i-rate version new in Csound 6.04
+
+Init-only string version from csound >= 7.1. `outvaluek` from csound >= 7.1
