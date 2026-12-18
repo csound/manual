@@ -4,10 +4,27 @@
 # Author: François Pinot, March 2025
 # Licensed under the GPL licence version 3 or later
 
+import io
 import os
 import sys
 from categories import categories
 from diffopnames import diff_opcnames
+
+
+def write_if_changed(filename, content):
+    """Write content only if the file is new or its contents actually change.
+
+    This avoids updating mtimes during `mkdocs serve --dirty`, which would
+    otherwise make the file watcher trigger endless rebuilds.
+    """
+    try:
+        with open(filename, 'r') as f:
+            if f.read() == content:
+                return
+    except FileNotFoundError:
+        pass
+    with open(filename, 'w') as f:
+        f.write(content)
 
 class OpcodeInfo:
     def __init__(self, filename):
@@ -149,7 +166,7 @@ def write_opcodes_index(opcodes, filename, ncol=5):
         entries.append("| [{}]({}) ".format(opc.name, opc.link))
     entries.sort()
 
-    f = open(filename, 'w')
+    f = io.StringIO()
     print("<!-- Don't modify this file.", file=f)
     print(" It is generated automatically by makeAppendices.py-->", file=f)
     print("# **Opcodes Index**\n", file=f)
@@ -168,7 +185,7 @@ def write_opcodes_index(opcodes, filename, ncol=5):
             k = 0
     if k != 0:
         print("|", file=f)
-    f.close()
+    write_if_changed(filename, f.getvalue())
 
 def write_opcodes_reference(opcodes, filename):
     entries = []
@@ -176,16 +193,24 @@ def write_opcodes_reference(opcodes, filename):
         entries.append("[{}]({}) - {}<br>".format(opc.name, "../" + opc.link, opc.description))
     entries.sort()
 
-    f = open(filename, 'w')
+    f = io.StringIO()
     print("<!-- Don't modify this file.", file=f)
     print(" It is generated automatically by makeAppendices.py-->", file=f)
     print("# **Orchestra Opcodes and Operators**\n", file=f)
-    for e in entries:
-        print(e, file=f)
-    f.close()
+    # Split the entries into small paragraphs inside a wrapper div so Markdown
+    # does not have to parse ~1400 links in a single paragraph (which is very
+    # slow). The wrapper class is styled in docs/stylesheets/extra.css to
+    # remove paragraph margins, keeping the rendered page visually unchanged.
+    print('<div class="opcode-reference" markdown="1">\n', file=f)
+    for i in range(0, len(entries), 20):
+        for e in entries[i:i + 20]:
+            print(e, file=f)
+        print(file=f)
+    print("</div>", file=f)
+    write_if_changed(filename, f.getvalue())
 
 def write_opcodes_quick_ref(opc_by_cat, filename):
-    f = open(filename, 'w')
+    f = io.StringIO()
     print("<!-- Don't modify this file.", file=f)
     print(" It is generated automatically by makeAppendices.py-->", file=f)
     print("# **Opcode Quick Reference**\n", file=f)
@@ -230,10 +255,10 @@ def write_opcodes_quick_ref(opc_by_cat, filename):
                         l = "`" + l + "`"
                 sout += l + "<br>\n"
             print(sout + '\n', file=f)
-    f.close()
+    write_if_changed(filename, f.getvalue())
 
 def write_examples_list(opc_by_cat, filename):
-    f = open(filename, 'w')
+    f = io.StringIO()
     print("<!-- Don't modify this file.", file=f)
     print(" It is generated automatically by makeAppendices.py-->", file=f)
     print("# **List of Examples**\n", file=f)
@@ -245,7 +270,7 @@ def write_examples_list(opc_by_cat, filename):
                 for ex in o.examples:
                     print("[**" + ex + "**]" + link + "<br>", file=f)
         print(file=f)
-    f.close()
+    write_if_changed(filename, f.getvalue())
 
 def write_deprecated_list(deprecated, filename):
     entries = []
@@ -253,7 +278,7 @@ def write_deprecated_list(deprecated, filename):
         entries.append("[{}]({}) - {}<br>".format(opc.name, opc.link, opc.description))
     entries.sort()
 
-    f = open(filename, 'w')
+    f = io.StringIO()
     print("<!-- Don't modify this file.", file=f)
     print(" It is generated automatically by makeAppendices.py-->", file=f)
     print("# **Deprecated Opcodes**\n", file=f)
@@ -263,7 +288,7 @@ def write_deprecated_list(deprecated, filename):
           " within each of the following entries.\n", file=f)
     for e in entries:
         print(e, file=f)
-    f.close()
+    write_if_changed(filename, f.getvalue())
 
 dir = './docs/opcodes/'
 files = os.listdir(dir)
