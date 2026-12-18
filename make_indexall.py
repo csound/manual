@@ -107,7 +107,10 @@ def main():
     lines.extend(walk_nav(nav, 0, [], args.indent))
     lines.append("")
 
-    OUTPUT.write_text("\n".join(lines), encoding="utf-8")
+    content = "\n".join(lines)
+    if OUTPUT.exists() and OUTPUT.read_text(encoding="utf-8") == content:
+        return
+    OUTPUT.write_text(content, encoding="utf-8")
     print(f"Wrote {OUTPUT} ({len(lines) - 5} entries)")
 
 
