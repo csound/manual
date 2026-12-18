@@ -35,16 +35,3 @@ schedule(1, 0, -1)
 </CsInstruments>
 </CsoundSynthesizer>
 
-<bsbPanel units="pt">
- <label/>
- <objectName/>
- <x>100</x>
- <y>100</y>
- <width>320</width>
- <height>240</height>
- <visible>true</visible>
- <uuid/>
- <bgcolor mode="background">#353535</bgcolor>
- <foreground>#f0f0f0</foreground>
- <zoom>100</zoom>
-</bsbPanel>
