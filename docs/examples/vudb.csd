@@ -14,8 +14,8 @@ instr 1
   sig2:a = diskin2("./finneganswake1.flac", 1, 0, 1)
   
   which:a = oscili:a(1, 1/8)
-  sig:a = sig1 * cmp(which, ">=", 0) + sig2 * cmp(which, "<", 0)
-  
+  sig:a = sig1 * (which >= 0) + sig2 * (which < 0)
+
   dbstr0:S = "=================================================="
   maxindex:i = strlen(dbstr0) - 1
   
