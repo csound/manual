@@ -5,11 +5,16 @@ category:Signal Modifiers:Comparators and Accumulators
 # cmp
 Compares audio signals or arrays.
 
-Plugin opcode in emugens.
+Plugin opcode in emugens. 
 
-Compares audio signals or arrays, sample by sample or value by value. All comparison operations are possible: &lt;, &lt;=, >, >=, ==, !=
+Compares audio signals or arrays, sample by sample or value by value. All comparison 
+operations are possible: &lt;, &lt;=, >, >=, ==, !=
 
 An audio signal can be compared against another audio signal, or against a scalar (i- or k-value).
+
+**NB**: as of csound 7.1 these operations for audio signals are natively supported. 
+It is possible to use code like `aout = ain >= 1` directly, without the need of the 
+`cmp` opcode
 
 ``` csound-orc
 aOut cmp aL, ">", aR
