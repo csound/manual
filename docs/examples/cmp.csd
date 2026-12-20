@@ -16,6 +16,9 @@ cmp
 
 compare audio or arrays, value by value
 
+Notice that binary audio comparison operators are implemented natively
+in csound, so it is possible to use "aout = ain >= 0".
+
 Audio:
   * compare audio signals, sample by sample, against another signal or scalar
   * compara audio singal, sample by sample, within a range:
