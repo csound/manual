@@ -3,7 +3,8 @@ id:vudb
 category:Instrument Control:Sensing and Control
 -->
 # vudb
-Lagged amplitude follower in decibels
+Lagged amplitude follower in decibels.
+
 
 Equivalent to `lagud(dbamp(rms(signal)+1e-12), kup, kdown)`, useful to show the amplitude
 of a signal in decibels as in a volume unit meter. 
