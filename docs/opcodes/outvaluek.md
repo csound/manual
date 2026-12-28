@@ -2,8 +2,8 @@
 id:outvaluek
 category:Signal I/O:Signal Output
 -->
-# outvalue
-Sends a string to a user-defined channel at performance time
+# outvaluek
+Sends a string to a user-defined channel at performance time.
 
 ## Syntax
 === "Modern"
