@@ -1,5 +1,5 @@
 <!--
-id:outvalue
+id:outvaluek
 category:Signal I/O:Signal Output
 -->
 # outvalue
@@ -29,10 +29,10 @@ Use [outvalue](outvalue.md) to send strings at init time
 
 ## Examples
 
-Here is an example of the outvalue opcode. It uses the file [outvalue.csd](../examples/outvalue.csd).
+Here is an example of the outvaluek opcode. It uses the file [outvaluek.csd](../examples/outvaluek.csd).
 
-``` csound-csd title="Example of the outvalue opcode." linenums="1"
---8<-- "examples/outvalue.csd"
+``` csound-csd title="Example of the outvaluek opcode." linenums="1"
+--8<-- "examples/outvaluek.csd"
 ```
 
 ## See also
