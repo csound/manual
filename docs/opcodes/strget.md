@@ -5,7 +5,7 @@ category:Strings:Definition
 # strget
 Set  a string variable at initialization time to the value stored in [strset](../opcodes/strset.md) table at the specified index, or a string p-field from the score.
 
-If there is no string defined for the index, the variable is set to an empty string.
+If there is no string defined for the index, the variable is left unchanged and keeps the value it had. A variable that was never assigned is empty, but in an instrument it may still hold the string of an earlier note, so assign a default before _strget_ where one is needed.
 
 ## Syntax
 === "Modern"
