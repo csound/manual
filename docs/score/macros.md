@@ -2,20 +2,18 @@
 
 Macros are textual replacements which are made in the score as it is being presented to the system. The macro system in Csound is a very simple one, and uses the characters # and $ to define and call macros. This can can allow for simpler score writing, and provide an elementary alternative to full score generation systems. The score macro system is similar to, but independent of, the macro system in the orchestra language.
 
-*[#define](../opcodes/define.md) NAME* -- defines a simple macro. The name of the macro must begin with a letter and can consist of any combination of letters and numbers. Case is significant. This form is limiting, in that the variable names are fixed. More flexibility can be obtained by using a macro with arguments, described below.
+*[#define](../opcodes/define.md) NAME* -- defines a simple macro. A macro name begins with a letter or an underscore. Subsequent characters can also be digits. Names are case-sensitive.
 
-*#define NAME(a' b' c')* -- defines a macro with arguments. This can be used in more complex situations. The name of the macro must begin with a letter and can consist of any combination of letters and numbers. Within the replacement text, the arguments can be substituted by the form: *$A*. In fact, the implementation defines the arguments as simple macros. There may be up to 5 arguments, and the names may be any choice of letters. Remember that case is significant in macro names.
+`#define NAME(a'b'c)` defines a macro with arguments. Separate the arguments with apostrophes in both the definition and the call. Use `$a`, `$b` and `$c` in the replacement text to refer to the arguments. Argument names can include digits and underscores after the first letter.
 
-*$NAME.* -- calls a defined macro. To use a macro, the name is used following a $ character. The name is terminated by the first character which is neither a letter nor a number. If it is necessary for the name to be immediately followed by a leter or digit, a period, which will be ignored, can be used to terminate the name. The string, *$NAME.*, is replaced by the replacement text from the definition. The replacement text can also include macro calls.
+`$NAME.` calls a defined macro. The optional period marks the end of the name and is removed during expansion. Use it when a letter, digit or underscore immediately follows the call. The replacement text can also include macro calls.
 
 *[#undef](../opcodes/undef.md) NAME* -- undefines a macro name. If a macro is no longer required, it can be undefined with *#undef NAME*.
 
 ``` csound-sco
 #define NAME # replacement text #
 
-#define NAME(a' b' c') # replacement text #
-          
-            $NAME.
+$NAME.
 
 #undef  NAME
 ```
@@ -77,4 +75,11 @@ which expands to
 ``` csound-sco
 i1 0 1 8.00 1000 2.345   1.03   2.0   234.9
 i1 + 1 8.01 1200 2.345   1.03   3.0   234.9
+```
+
+Score macros can take more than five arguments. This example supplies six values for fields p4 through p9.
+
+``` csound-sco
+#define FIELDS(v1'v2'v3'v4'v5'last_value) # $v1 $v2 $v3 $v4 $v5 $last_value #
+i 1 0 1 $FIELDS(10'20'30'40'50'60)
 ```
