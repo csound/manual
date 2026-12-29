@@ -3,18 +3,18 @@ id:powoftwo
 category:Mathematical Operations:Mathematical Functions
 -->
 # powoftwo
-Performs a  power-of-two calculation.
+Raises 2 to the power of the input value.
 
 ## Syntax
 ``` csound-orc
-powoftwo(x)  (init-rate or control-rate args only)
+powoftwo(x)
 ```
 
 ### Performance
 
-_powoftwo_() function returns 2<sup>_x_</sup> and allows positive and negatives numbers as argument. The range of values admitted in _powoftwo_() is -5 to +5 allowing a precision more fine than one cent in a range of ten octaves. If a greater range of values is required, use the slower opcode [pow](../opcodes/pow.md).
+_powoftwo_ returns 2<sup>_x_</sup> at i-rate, k-rate or a-rate. At a-rate it calculates the result for each sample.
 
-These functions are fast, because they read values stored in tables. Also they are very useful when working with tuning ratios. They work at i- and k-rate.
+Csound 7 does not clip the exponent to a fixed range. For example, `powoftwo(16)` returns 65536 and `powoftwo(-6)` returns 0.015625. The result is limited by the floating-point precision of the build. A sufficiently large positive exponent can produce positive infinity, and a sufficiently large negative exponent can produce zero.
 
 ## Examples
 
