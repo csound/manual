@@ -33,6 +33,20 @@ a ^ b  (b not audio-rate)
 
 where the arguments $a$ and $b$ may be further expressions.
 
+### Array operands
+
+With one array and one scalar, `^` applies the scalar to each element. For example, `iBases ^ 2` squares each base, while `2 ^ iExponents` raises 2 to each exponent. With two arrays of the same size, `^` raises each base to the corresponding exponent.
+
+A k-rate base can also be raised to an array of i-rate exponents. The result is a k-rate array.
+
+``` csound-orc
+kBase init 2
+iExponents[] = fillarray(0, 1, 3)
+kPowers[] = kBase ^ iExponents
+```
+
+Here `kPowers` contains `[1, 2, 8]` when `kBase` is 2.
+
 ## Examples
 
 Here is an example of the &circ; operator. It uses the file [raises.csd](../examples/raises.csd).
