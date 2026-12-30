@@ -3,8 +3,7 @@ id:fillarray
 category:Array Opcodes
 -->
 # fillarray
-Generate a vector (one-dimensional k-rate array) with a sequence of
-numeric or string values.
+Fills an array from a list of values or a text file.
 
 
 ## Syntax
@@ -13,6 +12,9 @@ numeric or string values.
     karray[] = fillarray(ival1, ival2,.....ivaln)
     karray = fillarray(ival1, ival2,.....ivaln)
     karray = fillarray(kval1, kval2,.....kvaln)
+    iarray[] = fillarray(Sfilename)
+    karray[] = fillarray(Sfilename)
+    Sarray[] = fillarray(Sval1, Sval2, ...)
     ```
 
 === "Classic"
@@ -20,6 +22,9 @@ numeric or string values.
     karray[] fillarray ival1, ival2,.....ivaln
     karray fillarray ival1, ival2,.....ivaln
     karray fillarray kval1, kval2,.....kvaln
+    iarray[] fillarray Sfilename
+    karray[] fillarray Sfilename
+    Sarray[] fillarray Sval1, Sval2, ...
     ```
 
 The following expression can also be used,
@@ -35,6 +40,18 @@ where _val1_ etc are as above for `fillarray`.
 _ival1,...ivaln_ -- values to place in the vector.
 
 In the second form the answer array must be pre-declared, and it may be a multidimensional array which if filled in row-major order.
+
+With an i-rate or k-rate output array, a single string argument names a text file. _fillarray_ reads the numbers once at initialization. Separate the numbers with spaces, commas or line breaks. For example, if `values.txt` contains `1, -2.5, 3e1`, the following statement fills `iNumbers` with `[1, -2.5, 30]`.
+
+``` csound-orc
+iNumbers[] = fillarray("values.txt")
+```
+
+Use [string2array](string2array.md) when the string itself contains the numbers. With a string array as the output, _fillarray_ stores the supplied strings as elements.
+
+``` csound-orc
+SNames[] = fillarray("red", "blue")
+```
 
 ### Performance
 
