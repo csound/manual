@@ -28,9 +28,11 @@ _iarray_ -- a one-dimensional irate array
 
 _xarray_ -- a one-dimensional array
 
-_klen_ -- desired length
+_klen_ -- desired length at performance time
 
-Makes the array the desired length, either truncating or padding with zero/Null values.
+At performance time, _trim_ changes the length of the array within the storage allocated at initialization. Allocate the largest length you will need at initialization. A request that exceeds the allocated capacity causes a performance error.
+
+For example, if you initialize an array with eight elements, you can shorten it to four elements and later restore its length to eight. Increasing its length to nine would require more storage.
 
 ## Examples
 
