@@ -2,7 +2,6 @@
 
 ## Basic Oscillators
 
-[quadosc](../opcodes/quadosc.md) produces a cosine and sine pair as an array of complex samples.
 The basic oscillator opcodes are: (note that opcodes that end with 'i' implement linear interpolation and those that end with '3' implement cubic interpolation).
 
 - Oscillator Banks: [oscilbank](../opcodes/oscbnk.md)
@@ -10,6 +9,8 @@ The basic oscillator opcodes are: (note that opcodes that end with 'i' implement
 - Simple, fast sine oscilator: [oscils](../opcodes/oscils.md)
 - Precision oscilators: [poscil](../opcodes/poscil.md) and [poscil3](../opcodes/poscil3.md).
 - More flexible oscillators: [oscilikt](../opcodes/oscilikt.md), [osciliktp](../opcodes/osciliktp.md), [oscilikts](../opcodes/oscilikts.md) and [osciln](../opcodes/osciln.md) (also called [oscilx](../opcodes/oscilx.md)).
+
+[quadosc](../opcodes/quadosc.md) produces a cosine and sine pair as an array of complex samples.
 
 Oscillators can also be constructed from generic table read opcodes. See the [Table Read/Write operations](../table/readwrit.md) section.
 
