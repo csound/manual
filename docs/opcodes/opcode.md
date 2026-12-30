@@ -11,7 +11,7 @@ The _opcode_ and _endop_ statements allow defining a new opcode that can be used
 the Csound language itself. There are two declaration forms for UDOs: classic and modern.
 Besides the different syntaxes, these forms may also imply different call semantics (see below).
 
-A user-defined opcode definition or its protype declaration must precede the instrument (or other opcode) from which it is used.
+Define the UDO or give its signature with `declare` before the first call.
 It is also possible to call the opcode from itself. Such recursive calls are limited by default to a depth of 1000,
 but this can be adjusted by the `--recursion-depth=` option (see options).
 
@@ -98,7 +98,8 @@ Here are the available _outtypes_:
 | S | string variable | k- and i-rate string | i-time and k-rate |
 
 
-Arrays are set by the relevant builtin type followed by square brackets ([]).
+In both forms, use `[]` after the element type for an array input or output. For example, `k[]` accepts a k-rate array of any rank. Extra bracket pairs do not restrict the rank or select another overload. A `declare` statement and its definition can use different bracket counts. See [Array inputs and outputs](../orch/user-defined-opcodes.md#array-inputs-and-outputs) for an example.
+
 In addition to these, the second form of UDO declaration also allows for any other builtin or
 user-defined types to be employed for input and output types. These are not supported
 in the classic UDO form.
