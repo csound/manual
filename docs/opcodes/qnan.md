@@ -12,7 +12,7 @@ qnan(x) (no rate restriction)
 
 ## Examples
 
-Here is an example of the qnan opcode. It uses the file [qnan.csd](../examples/qnan.csd).
+[qnan.csd](../examples/qnan.csd) checks the result of [sqrt](sqrt.md) before using it. The first input, -1, produces a NaN (not a number), so `qnan` returns 1. The next two inputs, 0 and 1, have real square roots, so `qnan` returns 0.
 
 ``` csound-csd title="Example of the qnan opcode." linenums="1"
 --8<-- "examples/qnan.csd"
