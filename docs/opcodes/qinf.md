@@ -3,7 +3,7 @@ id:qinf
 category:Mathematical Operations:Mathematical Functions
 -->
 # qinf
-Returns the number of times the argument is not a number, with the sign of the first infinity.
+Counts infinite values, using the sign of the first infinity.
 
 ## Syntax
 ``` csound-orc
@@ -12,7 +12,7 @@ qinf(x) (no rate restriction)
 
 ## Examples
 
-Here is an example of the qinf opcode. It uses the file [qinf.csd](../examples/qinf.csd).
+[qinf.csd](../examples/qinf.csd) uses [exp](exp.md) to produce an overflow at initialization. For these single values, `qinf` returns 1 for positive infinity, -1 for negative infinity and 0 for a finite number.
 
 ``` csound-csd title="Example of the qinf opcode." linenums="1"
 --8<-- "examples/qinf.csd"
