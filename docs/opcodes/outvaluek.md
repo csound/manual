@@ -29,7 +29,9 @@ Use [outvalue](outvalue.md) to send strings at init time
 
 ## Examples
 
-Here is an example of the outvaluek opcode. It uses the file [outvaluek.csd](../examples/outvaluek.csd).
+In [outvaluek.csd](../examples/outvaluek.csd), [timeinstk](timeinstk.md) counts control cycles. The instrument runs for five cycles and sends two messages to the host on the `status` channel, `Cycle 1` and `Cycle 3`.
+
+The host receives the strings through its output channel callback. If you run the example from the command line without a callback, Csound warns that `OutputChannelCallback` is not set. [printks](printks.md) also prints both messages so you can follow the example in the console.
 
 ``` csound-csd title="Example of the outvaluek opcode." linenums="1"
 --8<-- "examples/outvaluek.csd"
