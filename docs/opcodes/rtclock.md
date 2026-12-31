@@ -18,13 +18,15 @@ Read the real time clock from the operating system.
     kres rtclock
     ```
 
-### Performance
+### Initialization and performance
 
-Read the real-time clock from operating system. Under Windows, this changes only once per second. Under GNU/Linux, it ticks every microsecond. Performance under other systems varies.
+`rtclock` returns elapsed real time in seconds since Csound initialized its timer. The i-rate form reads the clock once at initialization. The k-rate form reads it on each control cycle.
+
+The clock resolution depends on the platform and build. Consecutive readings can be equal.
 
 ## Examples
 
-Here is an example of the rtclock opcode. It uses the file [rtclock.csd](../examples/rtclock.csd).
+The example [rtclock.csd](../examples/rtclock.csd) measures how long it takes to render a one-second event offline. It subtracts the initial clock reading from each new reading and prints the difference alongside [eventtime](eventtime.md). The render may take much less than one second of real time.
 
 ``` csound-csd title="Example of the rtclock opcode." linenums="1"
 --8<-- "examples/rtclock.csd"
