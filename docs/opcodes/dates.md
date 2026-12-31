@@ -32,11 +32,13 @@ Here is an example of the dates opcode. It uses the file [dates.csd](../examples
 --8<-- "examples/dates.csd"
 ```
 
-Its output should include lines like this:
+The example passes a filename without a directory to [fout](fout.md).
+By default, Csound writes the file in its working directory, which can differ from the directory containing the CSD. If you set [SFDIR](../invoke/environment-variables.md), check that output directory first.
+
+For example, the message might be:
 
 ```
-File '2011_Jan_05_19_14_46.wav' written to the same directory as this CSD file is!
-Closing file '/home/user/csound/Output/2011_Jan_05_19_14_46.wav'...
+Writing to '2011_Jan_05_19_14_46.wav'
 ```
 
 ## See also

@@ -35,7 +35,7 @@ asin     oscils    iamp, ifreq, 0
 aL, aR   pan2      asin, ipan
          fout      Sfilnam, 14, aL, aR
          outs      aL, aR
-         printf_i  "File '%s' written to the same directory as this CSD file is!\n", 1, Sfilnam
+         printf_i  "Writing to '%s'\n", 1, Sfilnam
 
 endin
 
