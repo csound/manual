@@ -28,9 +28,17 @@ _icnt_ -- the handle of a counter object from a call to _cntcreate_.
 
 ### Performance
 
-Counts the number of times a counter has been restarted.
+_kval_ -- number of times the counter has wrapped. Reading this value does not advance the counter.
 
-_kval_ -- returned value.
+## Examples
+
+In [cntcycles.csd](../examples/cntcycles.csd), [count](count.md) advances a counter from 0 to 2. Read `cntcycles` after each call to see when the counter wraps.
+
+``` csound-csd title="Count completed wraps" linenums="1"
+--8<-- "examples/cntcycles.csd"
+```
+
+The first seven values are `0, 1, 2, 0, 1, 2, 0`. The corresponding wrap counts are `0, 0, 0, 1, 1, 1, 2`. The first wrap occurs on the fourth call, when `count` returns to 0.
 
 ## See also
 
